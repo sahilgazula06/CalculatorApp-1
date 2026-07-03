@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
 
 namespace CalculatorApp
 {
@@ -10,6 +11,7 @@ namespace CalculatorApp
             public MainWindow()
             {
                   InitializeComponent();
+                  Results_TextBox.Focus();
             }
       }
 }

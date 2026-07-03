@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\App.xaml
-1871162140
+2427649479
 
-82066492153
+9-329747854
 241125479558
-View\MainWindow.xaml;
+UserInterfaces\Resources\GlobalStylingResources.xaml;UserInterfaces\View\MainWindow.xaml;
 
-True
+False
 
