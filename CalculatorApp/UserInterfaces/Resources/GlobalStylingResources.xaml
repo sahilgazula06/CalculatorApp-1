@@ -2,14 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
       <!--#region Colors-->
-      <Color x:Key="WindowColor">#000B58</Color>
+      <Color x:Key="WindowBackgroundColor">#000B58</Color>
       <Color x:Key="PrimaryColor">#006A67</Color>
       <Color x:Key="SecondaryColor">#003161</Color>
       <Color x:Key="AccentColor">#006A67</Color>
       <!--#endregion-->
 
       <!--#region Color Brushes-->
-      <SolidColorBrush x:Key="WindowBrush" Color="{StaticResource WindowColor}"/>
+      <SolidColorBrush x:Key="WindowBrush" Color="{StaticResource WindowBackgroundColor}"/>
       <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
       <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource SecondaryColor}"/>
       <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>

@@ -11,7 +11,6 @@ namespace CalculatorApp
             public MainWindow()
             {
                   InitializeComponent();
-                  Results_TextBox.Focus();
             }
       }
 }
