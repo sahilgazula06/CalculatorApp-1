@@ -4,11 +4,55 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ViewModel="clr-namespace:CalculatorApp.ViewModel" mc:Ignorable="d"
-        Title="Calculator" Height="600" Width="450" Background="{StaticResource WindowBrush}" FocusVisualStyle="{x:Null}">
+        Title="Calculator" Height="700
+        " Width="450" Background="{StaticResource WindowBrush}" FocusVisualStyle="{x:Null}">
 
       <Window.DataContext>
             <ViewModel:MainWindowViewModel/>
       </Window.DataContext>
+
+      <!--#region Keybinds-->
+      
+      <Window.InputBindings>
+            
+            <!--#region Digit Buttons-->
+            <KeyBinding Key="NumPad0" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="0"/>
+            <KeyBinding Key="NumPad1" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="1"/>
+            <KeyBinding Key="NumPad2" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="2"/>
+            <KeyBinding Key="NumPad3" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="3"/>
+            <KeyBinding Key="NumPad4" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="4"/>
+            <KeyBinding Key="NumPad5" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="5"/>
+            <KeyBinding Key="NumPad6" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="6"/>
+            <KeyBinding Key="NumPad7" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="7"/>
+            <KeyBinding Key="NumPad8" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="8"/>
+            <KeyBinding Key="NumPad9" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="9"/>
+            <KeyBinding Key="Decimal" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="."/>
+            <!--#endregion-->
+            
+            <!--#region Operator Buttons-->
+            <KeyBinding Key="Add" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Add"/>
+            <KeyBinding Key="Subtract" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Subtract"/>
+            <KeyBinding Key="Multiply" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Multiply"/>
+            <KeyBinding Key="Divide" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Divide"/>
+            <!--#endregion-->
+            
+            <!--#region Utility Buttons-->
+            <KeyBinding Key="Backspace" Command="{Binding RemoveLastCharacterFromActiveCalculation}" CommandParameter="Backspace"/>
+            <KeyBinding Key="Left" Command="{Binding TODO}" CommandParameter="Left"/>
+            <KeyBinding Key="Right" Command="{Binding TODO}" CommandParameter="Right"/>
+            <KeyBinding Key="Return" Command="{Binding EquateCalculation}" CommandParameter="Right"/>
+            <!--TODO: Bracket logic and shortcut implementation.-->
+            <!--<KeyBinding Key="Divide" Modifiers="" Command="{Binding TODO}" CommandParameter="Divide"/> -->
+            <!--#endregion-->
+            
+            <!--#region Menu Shortcuts-->
+            <KeyBinding Key="Delete" Modifiers="" Command="{Binding ClearActiveCalculation}"/>
+            <!--TODO: History logic and shortcut implementation.-->
+            <!--<KeyBinding Key="" Modifiers="" Command="{Binding TODO}" CommandParameter="Divide"/>-->
+            <!--#endregion-->
+            
+      </Window.InputBindings>
+
 
       <!--#region Resources Testing to Add to Dictionary-->
       <Window.Resources>
@@ -26,6 +70,7 @@
             <Grid.RowDefinitions>
                   <RowDefinition Height="0.35*"/>
                   <RowDefinition Height="1.5*"/>
+                  <RowDefinition Height="*"/>
                   <RowDefinition Height="*"/>
                   <RowDefinition Height="*"/>
                   <RowDefinition Height="*"/>
@@ -69,82 +114,153 @@
 
             <!--#region Keypad-->
 
-            <!--#region DigitButtons-->
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="1" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="0">
+            <!--#region Digit Buttons-->
+
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="0"
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter=".">
+                  <Viewbox>
+                        <TextBlock Text="." Margin="2"/>
+                  </Viewbox>
+            </Button>
+
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="1" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="0">
                   <Viewbox>
                         <TextBlock Text="0" Margin="2"/>
                   </Viewbox>
             </Button>
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="0" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="1">
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="0" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="1">
                   <Viewbox>
                         <TextBlock Text="1" Margin="2"/>
                   </Viewbox>
             </Button>
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="1" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="2">
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="1" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="2">
                   <Viewbox>
                         <TextBlock Text="2" Margin="2"/>
                   </Viewbox>
             </Button>
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="2" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="3">
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="2" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="3">
                   <Viewbox>
                         <TextBlock Text="3" Margin="2"/>
                   </Viewbox>
             </Button>
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="0" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="4">
+                  <Viewbox>
+                        <TextBlock Text="4" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="1" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="5">
+                  <Viewbox>
+                        <TextBlock Text="5" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="2" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="6">
+                  <Viewbox>
+                        <TextBlock Text="6" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="0" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="7">
+                  <Viewbox>
+                        <TextBlock Text="7" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="1" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="8">
+                  <Viewbox>
+                        <TextBlock Text="8" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="2" 
+                    Command="{Binding AddDigitToActiveCalculation}" CommandParameter="9">
+                  <Viewbox>
+                        <TextBlock Text="9" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
             <!--#endregion-->
 
-            <!--#region Operators-->
+            <!--#region Operator Buttons-->
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="3" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="+">
+                    Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Add">
                   <Viewbox>
                         <TextBlock Text="+" Margin="2"/>
                   </Viewbox>
             </Button>
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="3" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="-">
-                  <Viewbox>
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="3"
+                    Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Subtract">
+                  <Viewbox Width="90">
                         <TextBlock Text="-" Margin="2"/>
                   </Viewbox>
             </Button>
 
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="3" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="x">
+                    Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Multiply">
                   <Viewbox>
                         <TextBlock Text="x" Margin="2"/>
                   </Viewbox>
             </Button>
 
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="3" 
-                    Command="{Binding AddInputToActiveCalculation}" CommandParameter="÷">
+                    Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Divide">
                   <Viewbox>
                         <TextBlock Text="÷" Margin="2"/>
                   </Viewbox>
             </Button>
+
+            <!--#endregion-->
             
+            <!--#region Utility Buttons-->
+
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="0" Command="{Binding RemoveLastCharacterFromActiveCalculation}">
+                  <Viewbox>
+                        <TextBlock Text="DEL" Margin="2"/>
+                  </Viewbox>
+            </Button>
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="1">
                   <Viewbox>
-                        <TextBlock Text="←" Margin="2"/>
+                        <TextBlock Text="◀" Margin="2"/>
                   </Viewbox>
             </Button>
             
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="2">
                   <Viewbox>
-                        <TextBlock Text="→" Margin="2"/>
+                        <TextBlock Text="▶" Margin="2"/>
                   </Viewbox>
             </Button>
-
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="5" Grid.Column="2">
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="2">
+                  <Viewbox>
+                        <TextBlock Text="( )" Margin="2"/>
+                  </Viewbox>
+            </Button>
+            
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="3" Command="{Binding EquateCalculation}">
                   <Viewbox>
                         <TextBlock Text="=" Margin="2"/>
                   </Viewbox>
             </Button>
+            
             <!--#endregion-->
 
       </Grid>

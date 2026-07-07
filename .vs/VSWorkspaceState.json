@@ -1,8 +1,11 @@
 {
   "ExpandedNodes": [
     "",
-    "\\CalculatorApp"
+    "\\CalculatorApp",
+    "\\CalculatorApp\\UserInterfaces",
+    "\\CalculatorApp\\UserInterfaces\\View",
+    "\\CalculatorApp\\UserInterfaces\\ViewModel"
   ],
-  "SelectedNode": "\\CalculatorApp\\packages.config",
+  "SelectedNode": "\\CalculatorApp\\UserInterfaces\\ViewModel\\MainWindowViewModel.cs",
   "PreviewInSolutionExplorer": false
 }

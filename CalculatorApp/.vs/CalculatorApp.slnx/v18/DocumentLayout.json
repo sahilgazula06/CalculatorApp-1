@@ -3,15 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\sgazula\\source\\Repos\\CalculatorApp\\CalculatorApp\\CalculatorApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|C:\\Users\\sgazula\\source\\Repos\\CalculatorApp\\CalculatorApp\\CalculatorApp\\userinterfaces\\viewmodel\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|c:\\users\\sgazula\\source\\repos\\calculatorapp\\calculatorapp\\calculatorapp\\userinterfaces\\viewmodel\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|solutionrelative:userinterfaces\\viewmodel\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|c:\\users\\sgazula\\source\\repos\\calculatorapp\\calculatorapp\\calculatorapp\\userinterfaces\\view\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|C:\\Users\\sgazula\\source\\Repos\\CalculatorApp\\CalculatorApp\\CalculatorApp\\userinterfaces\\view\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|solutionrelative:userinterfaces\\view\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|c:\\users\\sgazula\\source\\repos\\calculatorapp\\calculatorapp\\calculatorapp\\userinterfaces\\view\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|C:\\Users\\sgazula\\source\\Repos\\CalculatorApp\\CalculatorApp\\CalculatorApp\\userinterfaces\\view\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5CD90313-8CD5-47B0-8712-CEE49605172B}|CalculatorApp.csproj|solutionrelative:userinterfaces\\view\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -54,8 +54,7 @@
               "RelativeToolTip": "UserInterfaces\\View\\MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-06T13:11:00.58Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-06T13:11:00.58Z"
             },
             {
               "$type": "Document",
@@ -77,7 +76,7 @@
               "RelativeDocumentMoniker": "UserInterfaces\\ViewModel\\MainWindowViewModel.cs",
               "ToolTip": "C:\\Users\\sgazula\\source\\Repos\\CalculatorApp\\CalculatorApp\\CalculatorApp\\UserInterfaces\\ViewModel\\MainWindowViewModel.cs",
               "RelativeToolTip": "UserInterfaces\\ViewModel\\MainWindowViewModel.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAiwEYAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAqwIwAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-02T14:36:03.375Z",
               "EditorCaption": ""
@@ -92,8 +91,7 @@
               "RelativeToolTip": "Model\\CalculatorEngineBasicModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-02T16:06:00.447Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-02T16:06:00.447Z"
             },
             {
               "$type": "Document",
