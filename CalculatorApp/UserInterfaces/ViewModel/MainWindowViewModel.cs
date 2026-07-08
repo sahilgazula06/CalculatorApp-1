@@ -145,6 +145,10 @@ namespace CalculatorApp.ViewModel
                   //_activeCalculationOperators       = [+, /, -, +, / ]
                   //_activeCalculationOperatorIndices = [5, 13, 23, 27, 31]
 
+
+                  //TODO: Use do while loop and break / continue to fix logic.
+
+
                   string newActiveCalculation = string.Empty; 
 
                   for (int i = 0; _activeCalculationOperatorIndices.Count != 0 ;)
