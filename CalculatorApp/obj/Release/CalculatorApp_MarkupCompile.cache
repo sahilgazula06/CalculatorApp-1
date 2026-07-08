@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Release\
+D:\Projects\C#\CalculatorApp\CalculatorApp\obj\Release\
 CalculatorApp
 none
 false
 TRACE
-C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\App.xaml
-2427649479
+D:\Projects\C#\CalculatorApp\CalculatorApp\App.xaml
+2135120285
 
-81752340764
-241125479558
-UserInterfaces\Resources\GlobalStylingResources.xaml;UserInterfaces\View\MainWindow.xaml;
+71104249793
+24-1434595250
+UserInterface\Resources\GlobalStylingResources.xaml;UserInterface\Windows\MainWindow.xaml;
 
 True
 
