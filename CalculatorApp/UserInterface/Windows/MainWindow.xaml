@@ -3,9 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:ViewModel="clr-namespace:CalculatorApp.ViewModel" mc:Ignorable="d"
-        Title="Calculator" Height="700
-        " Width="450" Background="{StaticResource WindowBrush}" FocusVisualStyle="{x:Null}">
+        xmlns:ViewModel="clr-namespace:CalculatorApp.UserInterface.ViewModel" mc:Ignorable="d"
+        Title="Calculator" Height="700" Width="450" Background="{StaticResource WindowBrush}">
 
       <Window.DataContext>
             <ViewModel:MainWindowViewModel/>
@@ -16,6 +15,7 @@
       <Window.InputBindings>
             
             <!--#region Digit Buttons-->
+            
             <KeyBinding Key="NumPad0" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="0"/>
             <KeyBinding Key="NumPad1" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="1"/>
             <KeyBinding Key="NumPad2" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="2"/>
@@ -231,7 +231,7 @@
             
             <!--#region Utility Buttons-->
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="0" Command="{Binding RemoveLastCharacterFromActiveCalculation}">
+            <Button Command="{Binding RemoveLastCharacterFromActiveCalculation}" Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="0" >
                   <Viewbox>
                         <TextBlock Text="DEL" Margin="2"/>
                   </Viewbox>

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 
-namespace CalculatorApp.ViewModel
+namespace CalculatorApp.UserInterface.ViewModel
 {
       /// <summary>
       /// A class whose sole purpose is to relay its functionality to other objects by invoking delegates.

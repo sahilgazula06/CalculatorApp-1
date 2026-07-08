@@ -58,7 +58,7 @@ C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debu
 C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\Calculat.C0507999.Up2Date
 C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\GeneratedInternalTypeHelper.g.cs
 C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\CalculatorApp_MarkupCompile.lref
-C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterfaces\View\MainWindow.g.cs
-C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterfaces\View\MainWindow.baml
-C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterfaces\Resources\GlobalStylingResources.baml
 C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\App.baml
+C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterface\Resources\GlobalStylingResources.baml
+C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterface\Windows\MainWindow.g.cs
+C:\Users\sgazula\source\Repos\CalculatorApp\CalculatorApp\CalculatorApp\obj\Debug\UserInterface\Windows\MainWindow.baml
