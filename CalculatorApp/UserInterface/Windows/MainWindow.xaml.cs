@@ -12,5 +12,10 @@ namespace CalculatorApp
             {
                   InitializeComponent();
             }
+
+            private void OpenHistory(object sender, RoutedEventArgs e)
+            {
+                  HistoryPanel.Visibility = HistoryPanel.Visibility == Visibility.Visible ? Visibility.Hidden : Visibility.Visible;
+            }
       }
 }

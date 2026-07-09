@@ -4,18 +4,22 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ViewModel="clr-namespace:CalculatorApp.UserInterface.ViewModel" mc:Ignorable="d"
-        Title="Calculator" Height="700" Width="450" Background="{StaticResource WindowBrush}">
+        xmlns:ctrl="clr-namespace:System.Windows.Controls;assembly=PresentationFramework"
+        Title="Calculator" Height="700" Width="450" Background="{StaticResource WindowBrush}" FocusVisualStyle="{x:Null}">
+
+      <Window.Resources>
+            <ctrl:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+      </Window.Resources>
 
       <Window.DataContext>
             <ViewModel:MainWindowViewModel/>
       </Window.DataContext>
 
       <!--#region Keybinds-->
-      
+
       <Window.InputBindings>
-            
-            <!--#region Digit Buttons-->
-            
+
+            <!--Digit Shortcuts-->
             <KeyBinding Key="NumPad0" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="0"/>
             <KeyBinding Key="NumPad1" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="1"/>
             <KeyBinding Key="NumPad2" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="2"/>
@@ -27,40 +31,28 @@
             <KeyBinding Key="NumPad8" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="8"/>
             <KeyBinding Key="NumPad9" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="9"/>
             <KeyBinding Key="Decimal" Command="{Binding AddDigitToActiveCalculation}" CommandParameter="."/>
-            <!--#endregion-->
-            
-            <!--#region Operator Buttons-->
+
+            <!-- Operator Shortcuts-->
             <KeyBinding Key="Add" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Add"/>
             <KeyBinding Key="Subtract" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Subtract"/>
             <KeyBinding Key="Multiply" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Multiply"/>
             <KeyBinding Key="Divide" Modifiers="" Command="{Binding AddOperatorToActiveCalculation}" CommandParameter="Divide"/>
-            <!--#endregion-->
-            
-            <!--#region Utility Buttons-->
-            <KeyBinding Key="Backspace" Command="{Binding RemoveLastCharacterFromActiveCalculation}" CommandParameter="Backspace"/>
-            <KeyBinding Key="Left" Command="{Binding TODO}" CommandParameter="Left"/>
-            <KeyBinding Key="Right" Command="{Binding TODO}" CommandParameter="Right"/>
-            <KeyBinding Key="Return" Command="{Binding EquateCalculation}" CommandParameter="Right"/>
+
+            <!--Utility Shortcuts-->
+            <!--TODO: Make a backspace + ctrl modifier command that deletes upto the next ' '. -->
             <!--TODO: Bracket logic and shortcut implementation.-->
-            <!--<KeyBinding Key="Divide" Modifiers="" Command="{Binding TODO}" CommandParameter="Divide"/> -->
-            <!--#endregion-->
-            
-            <!--#region Menu Shortcuts-->
-            <KeyBinding Key="Delete" Modifiers="" Command="{Binding ClearActiveCalculation}"/>
+            <KeyBinding Key="Backspace" Command="{Binding RemoveLastCharacterFromActiveCalculation}" CommandParameter="Backspace"/>
+            <KeyBinding Key="Return" Command="{Binding EquateCalculation}" CommandParameter="Right"/>
+
+            <!--Menu Shortcuts-->
             <!--TODO: History logic and shortcut implementation.-->
-            <!--<KeyBinding Key="" Modifiers="" Command="{Binding TODO}" CommandParameter="Divide"/>-->
-            <!--#endregion-->
-            
+            <KeyBinding Key="Delete" Modifiers="" Command="{Binding ClearActiveCalculation}"/>
+
       </Window.InputBindings>
 
-
-      <!--#region Resources Testing to Add to Dictionary-->
-      <Window.Resources>
-      </Window.Resources>
       <!--#endregion-->
 
       <Grid ShowGridLines = "False">
-            <!--#region Grid Row and Column Definitions -->
             <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*"/>
                   <ColumnDefinition Width="*"/>
@@ -76,19 +68,28 @@
                   <RowDefinition Height="*"/>
                   <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <!--#endregion-->
 
-            <!--#region Menu Items-->
+            <!--#region Menu UI Items-->
+
             <Button Style="{StaticResource MenuButtons}" Command="{Binding ClearActiveCalculation}">
                   <Viewbox >
                         <TextBlock Text="CLEAR" Margin="2"/>
                   </Viewbox>
             </Button>
-            <Button Grid.Column="3" Grid.Row="0" Style="{StaticResource MenuButtons}" Command="{Binding OpenHistory}">
+
+            <!--TODO: History Window (opened with OpenHistory Binding) with ItemsControl of Buttons bound to my list.
+                        - ItemsControl with 4 columns:
+                              1. PreviousCalculation string bound as the content to a textblock.
+                              2. Button to place the result into the active calculation and copy to clipboard. Thin column, uses icon.
+                              3. Button to place the full string into the active calculation and copy to clipboard.Thin column, uses icon.
+                              4. Button to delete the item from the history list. Thin column, uses icon.
+            -->
+            <ToggleButton Grid.Column="3" Grid.Row="0" Click="OpenHistory" x:Name="openHistoryToggleButton">
                   <Viewbox>
-                        <TextBlock Text="[Under Development] HISTORY" Margin="2"/>
+                        <TextBlock Text="[TBD] HISTORY" Margin="2"/>
                   </Viewbox>
-            </Button>
+            </ToggleButton>
+
             <!--#endregion-->
 
             <!--#region ResultsDisplay-->
@@ -103,7 +104,7 @@
                               <TextBlock FontFamily="Arial Rounded MT Bold" Opacity="0.5"
                                          Foreground="#FFF4B7" Text="{Binding PreviousCalculation}" />
                         </Viewbox>
-                        
+
                         <Viewbox Grid.Row="1" VerticalAlignment="Bottom" Margin="5" HorizontalAlignment="Right">
                               <TextBlock FontFamily="Arial Rounded MT Bold" 
                                          Foreground="#FFF4B7" Text="{Binding ActiveCalculation}" />
@@ -150,52 +151,52 @@
                         <TextBlock Text="3" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="0" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="4">
                   <Viewbox>
                         <TextBlock Text="4" Margin="2"/>
                   </Viewbox>
             </Button>
-            
-            
+
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="1" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="5">
                   <Viewbox>
                         <TextBlock Text="5" Margin="2"/>
                   </Viewbox>
             </Button>
-            
-            
+
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="4" Grid.Column="2" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="6">
                   <Viewbox>
                         <TextBlock Text="6" Margin="2"/>
                   </Viewbox>
             </Button>
-            
-            
+
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="0" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="7">
                   <Viewbox>
                         <TextBlock Text="7" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="1" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="8">
                   <Viewbox>
                         <TextBlock Text="8" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="3" Grid.Column="2" 
                     Command="{Binding AddDigitToActiveCalculation}" CommandParameter="9">
                   <Viewbox>
                         <TextBlock Text="9" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <!--#endregion-->
 
             <!--#region Operator Buttons-->
@@ -228,7 +229,7 @@
             </Button>
 
             <!--#endregion-->
-            
+
             <!--#region Utility Buttons-->
 
             <Button Command="{Binding RemoveLastCharacterFromActiveCalculation}" Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="0" >
@@ -237,31 +238,49 @@
                   </Viewbox>
             </Button>
 
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="1">
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="1" Opacity="0.4">
+                  <!--TODO: Implement Power-->
                   <Viewbox>
-                        <TextBlock Text="◀" Margin="2"/>
+                        <TextBlock Text="&#x25A2;&#x207D;&#x207E;" Margin="2"/>
                   </Viewbox>
             </Button>
-            
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="2">
+
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="2" Grid.Column="2" Opacity="0.4">
+                  <!--TODO: Implement Sqrt-->
                   <Viewbox>
-                        <TextBlock Text="▶" Margin="2"/>
+                        <TextBlock Text="&#x221A;&#x25A2;" Margin="2"/>
                   </Viewbox>
             </Button>
-            
-            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="2">
+
+            <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="2" Opacity="0.4">
+                  <!--TODO: Implement Parentheses-->
                   <Viewbox>
                         <TextBlock Text="( )" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <Button Style="{StaticResource KeypadButtons}" Grid.Row="6" Grid.Column="3" Command="{Binding EquateCalculation}">
                   <Viewbox>
                         <TextBlock Text="=" Margin="2"/>
                   </Viewbox>
             </Button>
-            
+
             <!--#endregion-->
+
+            <!--#endregion-->
+
+            <ItemsControl ItemsSource="{Binding CalculationHistory}" x:Name ="HistoryPanel" Background="{StaticResource WindowBrush}"
+                          Grid.Row="1" Grid.RowSpan="6" Grid.ColumnSpan="4"
+                          Visibility="{Binding ElementName=openHistoryToggleButton, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+                  <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                              <Viewbox>
+                                    <TextBlock Text="{Binding}" Margin="5" Foreground="#FFF4B7" FontFamily="Arial Rounded MT Bold" />
+                              </Viewbox>
+                        </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
       </Grid>
 </Window>

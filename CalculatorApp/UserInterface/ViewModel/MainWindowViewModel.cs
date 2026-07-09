@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -28,19 +31,19 @@ namespace CalculatorApp.UserInterface.ViewModel
 
             #region Private Fields
 
-            //TODO: Make cursor position movable
-            //private int _positionIndicatorIndex = 0;
-
             private string _activeCalculation = string.Empty;
+
             private bool _activeCalculationEquated = false;
-            private readonly List<string> _parsedActiveCalculation = new List<string>();
-            private readonly List<string> _calculationHistory = new List<string>();
+            private bool _decimalInCurrentNumber = false;
+            private string _previousCalculation = string.Empty;
+            //private readonly ObservableCollection<string> _calculationHistory = new ObservableCollection<string>();
 
             private RelayCommand _clearActiveCalculation;
             private RelayCommand _equateCalculation;
             private RelayCommand _removeLastCharacterFromActiveCalculation;
             private RelayCommand<string> _addDigitToActiveCalculation;
             private RelayCommand<string> _addOperatorToActiveCalculation;
+            private ObservableCollection<string> _calculationHistory;
 
             #endregion
 
@@ -53,17 +56,17 @@ namespace CalculatorApp.UserInterface.ViewModel
             /// <summary>
             /// Equate calculation (equals to)
             /// </summary>
-            public ICommand EquateCalculation => _equateCalculation ?? (_equateCalculation = new RelayCommand(EquateActiveCalculation));
+            public ICommand EquateCalculation => _equateCalculation ?? (_equateCalculation = new RelayCommand(EquateActiveCalculation, AllowEquation));
 
             /// <summary>
             /// Adds a digit to the <see cref="ActiveCalculation"/> string.
             /// </summary>
-            public ICommand AddDigitToActiveCalculation => _addDigitToActiveCalculation ?? (_addDigitToActiveCalculation = new RelayCommand<string>(AddDigitToActiveCalculationString));
+            public ICommand AddDigitToActiveCalculation => _addDigitToActiveCalculation ?? (_addDigitToActiveCalculation = new RelayCommand<string>(AddDigitToActiveCalculationString, AllowSpecificInputs));
 
             /// <summary>
             /// Adds an operator to the <see cref="ActiveCalculation"/> string. Accepts "add", "subtract", "multiply" and "divide" as parameters.
             /// </summary>
-            public ICommand AddOperatorToActiveCalculation => _addOperatorToActiveCalculation ?? (_addOperatorToActiveCalculation = new RelayCommand<string>(AddOperatorToActiveCalculationString));
+            public ICommand AddOperatorToActiveCalculation => _addOperatorToActiveCalculation ?? (_addOperatorToActiveCalculation = new RelayCommand<string>(AddOperatorToActiveCalculationString, AllowOperator));
 
             /// <summary>
             /// Backspace
@@ -85,16 +88,9 @@ namespace CalculatorApp.UserInterface.ViewModel
             /// </summary>
             public string PreviousCalculation
             {
-                  get
-                  {
-                        return _calculationHistory.Count == 0 ? string.Empty : _calculationHistory[_calculationHistory.Count - 1];
-                  }
+                  get { return _previousCalculation; }
 
-                  set
-                  {
-                        string previousCalculation = _calculationHistory[_calculationHistory.Count - 1];
-                        SetProperty(ref previousCalculation, value);
-                  }
+                  set { SetProperty(ref _previousCalculation, value); }
             }
 
 
@@ -102,24 +98,25 @@ namespace CalculatorApp.UserInterface.ViewModel
             /// List of previous calculations.
             /// </summary>
             /// TODO: Update for History Window and figure out how binding a List to an item control works.
-            public List<string> CalculationHistory
-            {
-                  get
-                  {
-                        return _calculationHistory;
-                  }
-            }
+            public ObservableCollection<string> CalculationHistory => _calculationHistory ?? (_calculationHistory = new ObservableCollection<string>());
+
             #endregion
 
             #region Private Methods
 
             private void ClearActiveCalculationDisplay()
             {
+                  _decimalInCurrentNumber = false;
                   ActiveCalculation = string.Empty;
             }
 
             private void RemoveLastCharacter()
             {
+                  if (ActiveCalculation.Last() == '.')
+                  {
+                        _decimalInCurrentNumber = false;
+                  }
+
                   if (ActiveCalculation.Last() == ' ')
                   {
                         ActiveCalculation = ActiveCalculation.Remove(ActiveCalculation.Length - 3);
@@ -137,6 +134,8 @@ namespace CalculatorApp.UserInterface.ViewModel
 
             private void AddDigitToActiveCalculationString(string digitInput)
             {
+                  if(digitInput == ".") _decimalInCurrentNumber = true;
+                  
                   if (_activeCalculationEquated)
                   {
                         ClearActiveCalculationDisplay();
@@ -144,8 +143,15 @@ namespace CalculatorApp.UserInterface.ViewModel
                   }
 
                   ActiveCalculation += digitInput;
+            }
 
-                  //TODO: Add formatting and CanExecute logic based for Digit Press
+            private bool AllowSpecificInputs(string digitInput)
+            {
+                  int activeCalculationLength = ActiveCalculation.Length;
+                  if (digitInput == "." && (_decimalInCurrentNumber || string.IsNullOrEmpty(ActiveCalculation))) return false;
+                  if (digitInput == "0" && (activeCalculationLength > 1 && ActiveCalculation[activeCalculationLength - 2].Equals('/'))) return false;
+
+                  return true;
             }
 
             private void AddOperatorToActiveCalculationString(string operatorInput)
@@ -162,10 +168,20 @@ namespace CalculatorApp.UserInterface.ViewModel
                               ActiveCalculation += " " + MultiplicationSymbol + " ";
                               break;
                         case DivisionCommandParameter:
-                              ActiveCalculation += " " + DivisionSymbol + " ";
+                              ActiveCalculation = $"{ActiveCalculation} {DivisionSymbol} ";
                               break;
                   }
                   _activeCalculationEquated = false;
+            }
+
+            private bool AllowOperator(string operatorSymbol)
+            {
+                  if (operatorSymbol.ToLower().Trim() == SubtractionCommandParameter && string.IsNullOrEmpty(ActiveCalculation))
+                  {
+                        return true;
+                  }
+
+                  return (!string.IsNullOrEmpty(ActiveCalculation) && (ActiveCalculation.Last() != ' '));
             }
 
             private void EquateActiveCalculation()
@@ -186,92 +202,102 @@ namespace CalculatorApp.UserInterface.ViewModel
                   //TODO: Use do while loop and break / continue to fix logic.
 
 
-                  ParseInputString();
+                  List<string> parsedActiveCalculation = ParseInputString(ActiveCalculation);
 
                   double result = 0;
 
                   do
                   {
-                        if (_parsedActiveCalculation.Contains(DivisionSymbol.ToString()))
+                        if (parsedActiveCalculation.Contains(DivisionSymbol.ToString()))
                         {
-                              int operatorIndex = _parsedActiveCalculation.IndexOf(DivisionSymbol.ToString());
+                              int operatorIndex = parsedActiveCalculation.IndexOf(DivisionSymbol.ToString());
 
-                              if (double.TryParse(_parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(_parsedActiveCalculation[operatorIndex + 1], out double rightNum))
+                              if (double.TryParse(parsedActiveCalculation[operatorIndex - 1], out double leftNum)
+                               && double.TryParse(parsedActiveCalculation[operatorIndex + 1], out double rightNum))
                               {
                                     result = leftNum / rightNum;
-                                    _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
-                                    _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
+                                    parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
+                                    parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
                               }
                               else { throw new Exception("Unexpected error during division operation."); }
                               continue;
                         }
-                        else if (_parsedActiveCalculation.Contains(MultiplicationSymbol.ToString()))
+                        else if (parsedActiveCalculation.Contains(MultiplicationSymbol.ToString()))
                         {
-                              int operatorIndex = _parsedActiveCalculation.IndexOf(MultiplicationSymbol.ToString());
-                              if (double.TryParse(_parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(_parsedActiveCalculation[operatorIndex + 1], out double rightNum))
+                              int operatorIndex = parsedActiveCalculation.IndexOf(MultiplicationSymbol.ToString());
+                              if (double.TryParse(parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(parsedActiveCalculation[operatorIndex + 1], out double rightNum))
                               {
                                     result = leftNum * rightNum;
-                                    _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
-                                    _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
+                                    parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
+                                    parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
                               }
                               else { throw new Exception("Unexpected error during multiplication operation."); }
                               continue;
                         }
-                        else if (_parsedActiveCalculation.Contains(AdditionSymbol.ToString()))
+                        else if (parsedActiveCalculation.Contains(AdditionSymbol.ToString()))
                         {
-                              int operatorIndex = _parsedActiveCalculation.IndexOf(AdditionSymbol.ToString());
-                              if (double.TryParse(_parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(_parsedActiveCalculation[operatorIndex + 1], out double rightNum))
+                              int operatorIndex = parsedActiveCalculation.IndexOf(AdditionSymbol.ToString());
+                              if (double.TryParse(parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(parsedActiveCalculation[operatorIndex + 1], out double rightNum))
                               {
                                     result = leftNum + rightNum;
-                                    _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
-                                    _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
+                                    parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
+                                    parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
                               }
                               else { throw new Exception("Unexpected error during addition operation."); }
                               continue;
                         }
 
-                  } while (_parsedActiveCalculation.Count > 1);
+                  } while (parsedActiveCalculation.Count > 1);
 
-                  string historicCalculationFormat = ActiveCalculation + $" = {result}";
-                  _calculationHistory.Add(historicCalculationFormat);
+                  PreviousCalculation = $"{ActiveCalculation} = {result}";
+                  CalculationHistory.Add(PreviousCalculation.Insert(0,CalculationHistory.Count.ToString() + ") "));
                   ActiveCalculation = result.ToString();
                   _activeCalculationEquated = true;
             }
 
-            // 1.25 + 20.35 / 50.2002 - 2 + 2 / 1
-            private void ParseInputString()
+            private bool AllowEquation()
             {
-                  _parsedActiveCalculation.Clear();
-                  string editedActiveCalculation = ActiveCalculation + "E"; // Added 'E' to signify end of string.
+                  if (string.IsNullOrEmpty(ActiveCalculation)) return false;
+                  if (ActiveCalculation.Last() == ' ') return false;
+                  if (double.TryParse(ActiveCalculation, out double _)) return false;
+                  return true;
+                  ; // TODO: Logic to check if last char is operator or not.
+            }
+
+            private static List<string> ParseInputString(string activeCalculation)
+            {
+                  var parsedActiveCalculation = new List<string>();
+                  parsedActiveCalculation.Clear();
+                  string editedActiveCalculation = activeCalculation + "E"; // Added 'E' to signify end of string.
                   string currentNumber = string.Empty;
 
-                  foreach (char c in editedActiveCalculation)
+                  foreach (char character in editedActiveCalculation)
                   {
-                        if (c == ' ') { continue; }
+                        if (character == ' ') { continue; }
 
-                        else if (int.TryParse(c.ToString(), out _) || c == '.' || (c == '-' && string.IsNullOrEmpty(currentNumber)))
+                        else if (int.TryParse(character.ToString(), out _) || character == '.' || (character == '-' && string.IsNullOrEmpty(currentNumber)))
                         {
-                              currentNumber += c;
+                              currentNumber += character;
                               continue;
                         }
 
-                        else if (c == AdditionSymbol || c == MultiplicationSymbol || c == DivisionSymbol || c == SubtractionSymbol) //TODO: Add support for parentheses
+                        else if (character == AdditionSymbol || character == MultiplicationSymbol || character == DivisionSymbol || character == SubtractionSymbol) //TODO: Add support for parentheses
                         {
-                              if (double.TryParse(currentNumber, out _) && c != '-')
+                              if (double.TryParse(currentNumber, out _) && character != '-')
                               {
-                                    _parsedActiveCalculation.Add(currentNumber);
+                                    parsedActiveCalculation.Add(currentNumber);
                                     currentNumber = string.Empty;
-                                    _parsedActiveCalculation.Add(c.ToString());
+                                    parsedActiveCalculation.Add(character.ToString());
                               }
 
-                              else if (double.TryParse(currentNumber, out _) && c == '-')
+                              else if (double.TryParse(currentNumber, out _) && character == '-')
                               {
 
-                                    _parsedActiveCalculation.Add(currentNumber);
+                                    parsedActiveCalculation.Add(currentNumber);
                                     currentNumber = string.Empty;
-                                    _parsedActiveCalculation.Add("+");
+                                    parsedActiveCalculation.Add("+");
 
-                                    currentNumber += c;
+                                    currentNumber += character;
                                     continue;
                               }
 
@@ -279,8 +305,10 @@ namespace CalculatorApp.UserInterface.ViewModel
                               else { throw new Exception("Invalid input string. Current number could not be parsed to double."); }
                         }
 
-                        else if (c == 'E' && double.TryParse(currentNumber, out _)) { _parsedActiveCalculation.Add(currentNumber); }
+                        else if (character == 'E' && double.TryParse(currentNumber, out _)) { parsedActiveCalculation.Add(currentNumber); }
                   }
+
+                  return parsedActiveCalculation;
             }
 
 
@@ -313,9 +341,7 @@ namespace CalculatorApp.UserInterface.ViewModel
 
             #endregion
 
-
-
-
+            
             public ICommand OpenHistory => new RelayCommand(OpenHistoryExecute);
 
             private void OpenHistoryExecute()
