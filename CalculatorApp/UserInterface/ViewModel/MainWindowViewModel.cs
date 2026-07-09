@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace CalculatorApp.UserInterface.ViewModel
 {
+
     /// <summary>
     /// ViewModel for the MainWindow of the <see cref="CalculatorApp"/> application.
     /// </summary>
@@ -186,6 +187,32 @@ namespace CalculatorApp.UserInterface.ViewModel
                         _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
                         _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
                     }
+                              else { throw new Exception("Unexpected error during division operation."); }
+                              continue;
+                        }
+                        else if (_parsedActiveCalculation.Contains("x"))
+                        {
+                              int operatorIndex = _parsedActiveCalculation.IndexOf("x");
+                              if (double.TryParse(_parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(_parsedActiveCalculation[operatorIndex + 1], out double rightNum))
+                              {
+                                    result = leftNum * rightNum;
+                                    _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
+                                    _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
+                              }
+                              else { throw new Exception("Unexpected error during multiplication operation."); }
+                              continue;
+                        }
+                        else if (_parsedActiveCalculation.Contains("+"))
+                        {
+                              int operatorIndex = _parsedActiveCalculation.IndexOf("+");
+                              if (double.TryParse(_parsedActiveCalculation[operatorIndex - 1], out double leftNum) && double.TryParse(_parsedActiveCalculation[operatorIndex + 1], out double rightNum))
+                              {
+                                    result = leftNum + rightNum;
+                                    _parsedActiveCalculation.RemoveRange(operatorIndex - 1, 3);
+                                    _parsedActiveCalculation.Insert(operatorIndex - 1, result.ToString());
+                              }
+                              else { throw new Exception("Unexpected error during addition operation."); }
+                              continue;
                 }
 
             } while (_parsedActiveCalculation.Count > 1);
